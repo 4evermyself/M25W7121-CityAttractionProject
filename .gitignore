@@ -1,0 +1,10 @@
+.idea/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+**/.env
+*.pem
+*.key
+.vscode/

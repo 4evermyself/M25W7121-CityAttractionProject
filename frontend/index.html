@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISCOVER | 都市観光ガイド</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav wrap">
+        <a href="#" class="logo">
+            <span class="logo-icon">D.</span>
+            <span>DISCOVER<span class="logo-light"> CITY</span></span>
+        </a>
+        <div class="nav-right">
+            <span class="nav-label">YOUR CITY GUIDE</span>
+            <span class="nav-dot"></span>
+            <span class="nav-label">TRAVEL & DISCOVER</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="wrap hero-content">
+            <div class="hero-tag">
+                <span class="tag-line"></span>
+                EXPLORE THE WORLD
+            </div>
+
+            <h1>
+                新しい街の、<br>
+                <span>新しい発見。</span>
+            </h1>
+
+            <p class="hero-description">
+                世界の都市を検索して、まだ知らない観光スポットや<br>
+                その街の魅力を見つけてみましょう。
+            </p>
+
+            <form id="search-form" class="search-box">
+                <div class="search-input-area">
+                    <span class="search-icon">⌕</span>
+                    <div class="input-content">
+                        <label for="city-input">検索する都市</label>
+                        <input
+                            id="city-input"
+                            type="text"
+                            value="Tokyo"
+                            placeholder="都市名を入力してください"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button id="search-button" type="submit">
+                    <span>検索する</span>
+                    <span class="button-arrow">→</span>
+                </button>
+            </form>
+
+            <div class="popular-cities">
+                <span>人気の都市：</span>
+                <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+                <button type="button" class="city-chip" data-city="Kyoto">Kyoto</button>
+                <button type="button" class="city-chip" data-city="Paris">Paris</button>
+                <button type="button" class="city-chip" data-city="London">London</button>
+            </div>
+        </div>
+
+        <div class="hero-bottom">
+            <span>次の旅先を見つけよう</span>
+            <span>01 — 都市を探す</span>
+        </div>
+    </section>
+
+    <section class="wrap content-area">
+        <div id="status" class="status">
+            <span class="status-dot"></span>
+            都市名を入力して検索してください。
+        </div>
+
+        <section id="results" class="hidden">
+            <div class="section-heading city-heading">
+                <div>
+                    <p class="eyebrow">検索結果</p>
+                    <h2 id="city-name">---</h2>
+                    <p id="city-address" class="city-address"></p>
+                </div>
+                <div id="flag" class="flag-box"></div>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card location-card">
+                    <div class="card-top">
+                        <span class="card-number">01</span>
+                        <span class="card-label">LOCATION</span>
+                    </div>
+                    <h3>都市の位置情報</h3>
+                    <div class="info-row">
+                        <span>国名</span>
+                        <strong id="country-name">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>緯度</span>
+                        <strong id="latitude">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>経度</span>
+                        <strong id="longitude">--</strong>
+                    </div>
+                </article>
+
+                <article class="info-card country-card">
+                    <div class="card-top">
+                        <span class="card-number">02</span>
+                        <span class="card-label">COUNTRY PROFILE</span>
+                    </div>
+                    <h3>国の基本情報</h3>
+                    <div class="info-row">
+                        <span>正式名称</span>
+                        <strong id="official-name">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>首都</span>
+                        <strong id="capital">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>地域</span>
+                        <strong id="region">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>人口</span>
+                        <strong id="population">--</strong>
+                    </div>
+                </article>
+            </div>
+
+            <section class="attractions-section">
+                <div class="section-heading attraction-heading">
+                    <div>
+                        <p class="eyebrow">CITY DISCOVERY</p>
+                        <h2>観光スポット・名所</h2>
+                        <p class="section-description">
+                            この都市の周辺にある観光スポットや名所をご紹介します。
+                        </p>
+                    </div>
+                    <span class="discover-number">03 / SPOTS</span>
+                </div>
+
+                <div id="attractions" class="spot-grid"></div>
+            </section>
+
+            <div class="source-area">
+                <span class="source-icon">ⓘ</span>
+                <p id="sources">データ提供：--</p>
+            </div>
+        </section>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap footer-content">
+        <div class="footer-logo">D. DISCOVER CITY</div>
+        <p>都市観光スポット情報統合Webサービス</p>
+        <span>© 2026 CITY DISCOVERY PROJECT</span>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+    // 人気の都市をクリックしたときの検索処理
+    document.querySelectorAll(".city-chip").forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelector("#city-input").value = button.dataset.city;
+            document.querySelector("#search-form").requestSubmit();
+        });
+    });
+</script>
+
+</body>
+</html>

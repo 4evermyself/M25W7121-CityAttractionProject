@@ -1,0 +1,703 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #234b40;
+    --green-dark: #183a32;
+    --orange: #d98b55;
+    --cream: #f8f7f2;
+    --white: #ffffff;
+    --text: #263b35;
+    --muted: #89918b;
+    --border: #e9e8df;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.7;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 48px));
+    margin: auto;
+}
+
+/* ナビゲーション */
+
+.site-header {
+    height: 76px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    font-size: 18px;
+    letter-spacing: -1px;
+}
+
+.logo-light {
+    font-weight: 400;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-label {
+    color: #8a928b;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--orange);
+    border-radius: 50%;
+}
+
+/* メインビジュアル */
+
+.hero {
+    position: relative;
+    min-height: 510px;
+    background: var(--green-dark);
+    color: white;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+        rgba(18, 49, 41, .98) 0%,
+        rgba(18, 49, 41, .91) 48%,
+        rgba(18, 49, 41, .45) 100%),
+        url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85")
+        center 48% / cover no-repeat;
+    opacity: .95;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 76px;
+    padding-bottom: 75px;
+}
+
+.hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d9b38e;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.tag-line {
+    width: 32px;
+    height: 1px;
+    background: var(--orange);
+}
+
+.hero h1 {
+    margin: 25px 0 17px;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.45;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    color: #e9b68d;
+}
+
+.hero-description {
+    color: rgba(255,255,255,.76);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* 検索フォーム */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: min(620px, 100%);
+    min-height: 82px;
+    margin-top: 30px;
+    padding: 9px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
+
+.search-input-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 17px;
+}
+
+.search-icon {
+    color: var(--orange);
+    font-size: 30px;
+}
+
+.input-content {
+    flex: 1;
+}
+
+.input-content label {
+    display: block;
+    color: #9a9d97;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.input-content input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.search-box button {
+    height: 60px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 4px;
+    background: var(--orange);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.search-box button:hover {
+    background: #c87943;
+    transform: translateY(-1px);
+}
+
+.search-box button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.button-arrow {
+    margin-left: 12px;
+    font-size: 17px;
+}
+
+/* 人気の都市 */
+
+.popular-cities {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.popular-cities > span {
+    color: rgba(255,255,255,.55);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.city-chip {
+    padding: 4px 12px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    background: transparent;
+    color: white;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.city-chip:hover {
+    background: white;
+    color: var(--green);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 13px max(calc((100% - 1120px) / 2), 24px);
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.55);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* コンテンツエリア */
+
+.content-area {
+    padding-top: 38px;
+    padding-bottom: 75px;
+    min-height: 300px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #eeeee6;
+    border-radius: 5px;
+    color: #68746b;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: #8aab91;
+    border-radius: 50%;
+}
+
+.status.error {
+    background: #fbecea;
+    color: #a13c34;
+}
+
+.status.error .status-dot {
+    background: #d85d52;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 都市情報 */
+
+.city-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 45px 0 27px;
+    padding-bottom: 27px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.city-heading h2 {
+    margin: 0;
+    color: var(--green);
+    font-size: 38px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+}
+
+.city-address {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.flag-box img {
+    width: 100px;
+    max-height: 65px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.1));
+}
+
+/* 基本情報カード */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-card {
+    padding: 26px 28px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: .25s;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(35,75,64,.07);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.card-number {
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.card-label {
+    color: #a1a79f;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.info-card h3 {
+    margin: 0 0 17px;
+    color: var(--green);
+    font-size: 17px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-top: 1px solid #f0f0eb;
+    font-size: 12px;
+}
+
+.info-row span {
+    flex-shrink: 0;
+    color: #939b93;
+}
+
+.info-row strong {
+    color: #35483e;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* 観光スポット */
+
+.attractions-section {
+    margin-top: 65px;
+}
+
+.attraction-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.attraction-heading h2 {
+    color: var(--green);
+    font-size: 27px;
+    margin: 0;
+}
+
+.section-description {
+    margin: 10px 0 0;
+    color: #8a938b;
+    font-size: 12px;
+}
+
+/* 観光スポットカード */
+
+.discover-number {
+    color: #a2a89f;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.spot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.spot-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: .3s;
+}
+
+.spot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(35,75,64,.1);
+}
+
+.spot-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #ecece5;
+}
+
+.spot-card h3 {
+    margin: 18px 19px 8px;
+    color: var(--green);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.spot-card p {
+    margin: 0 19px 17px;
+    color: #858e86;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.spot-card a {
+    display: inline-block;
+    margin: 0 19px 20px;
+    color: #c17c4e;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.spot-card a:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: white;
+    border-radius: 6px;
+    color: #858e86;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* データ提供元 */
+
+.source-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 14px 17px;
+    background: #eeeee7;
+    border-radius: 5px;
+}
+
+.source-icon {
+    color: var(--orange);
+    font-size: 16px;
+}
+
+.sources {
+    margin: 0;
+    color: #8a938b;
+    font-size: 10px;
+}
+
+/* フッター */
+
+footer {
+    background: var(--green-dark);
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 90px;
+}
+
+.footer-logo {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer-content p {
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+}
+
+.footer-content > span {
+    color: rgba(255,255,255,.4);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* スマートフォン向けレイアウト */
+@media (max-width: 760px) {
+    .wrap {
+        width: calc(100% - 32px);
+    }
+    .site-header {
+        height: 65px;
+    }
+    .nav-label {
+        display: none;
+    }
+    .hero {
+        min-height: 540px;
+    }
+
+    .hero-content {
+        padding-top: 65px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+
+    .search-input-area {
+        min-height: 65px;
+    }
+
+    .search-box button {
+        width: 100%;
+        height: 50px;
+    }
+
+    .hero-bottom {
+        padding: 12px 16px;
+        font-size: 8px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .spot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .spot-card img {
+        height: 145px;
+    }
+
+    .spot-card h3 {
+        margin: 13px 12px 7px;
+        font-size: 14px;
+    }
+
+    .spot-card p {
+        margin: 0 12px 12px;
+        font-size: 10px;
+    }
+
+    .spot-card a {
+        margin: 0 12px 15px;
+        font-size: 10px;
+    }
+
+    .city-heading h2 {
+        font-size: 30px;
+    }
+
+    .attraction-heading h2 {
+        font-size: 21px;
+    }
+
+    .discover-number {
+        display: none;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 20px 0;
+    }
+
+    .footer-content p {
+        margin: 3px 0;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .spot-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .spot-card img {
+        height: 190px;
+    }
+
+    .popular-cities {
+        gap: 7px;
+    }
+}

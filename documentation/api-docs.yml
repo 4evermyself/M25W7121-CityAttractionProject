@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: City Attraction Information Integration API
+  version: 1.0.0
+  description: >
+    Integrates city coordinates from OpenStreetMap Nominatim, nearby
+    encyclopedia articles from the Wikipedia MediaWiki API, and country
+    profile data from REST Countries.
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local Flask server
+paths:
+  /:
+    get:
+      summary: Check API service status
+      responses:
+        "200":
+          description: Service status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service: { type: string }
+                  status: { type: string }
+                  endpoint: { type: string }
+  /api/city:
+    get:
+      summary: Search city, nearby attractions, and country information
+      parameters:
+        - in: query
+          name: name
+          required: true
+          description: City name such as Tokyo or Kyoto
+          schema:
+            type: string
+          example: Tokyo
+      responses:
+        "200":
+          description: Integrated city information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  city:
+                    type: object
+                    additionalProperties: true
+                  attractions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title: { type: string }
+                        description: { type: string }
+                        thumbnail: { type: string }
+                        wikipedia_url: { type: string }
+                  country:
+                    type: object
+                    nullable: true
+                    additionalProperties: true
+                  data_sources:
+                    type: array
+                    items: { type: string }
+        "400":
+          description: Missing city name
+        "404":
+          description: City not found
+        "502":
+          description: External service error
+        "504":
+          description: External service timeout
