@@ -1,4 +1,4 @@
-const API_BASE = "https://localhost:5000";
+const API_BASE = "";
 
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#city-input");
