@@ -173,6 +173,7 @@ def home():
 # 7. Original City API
 # =====================================
 
+
 @app.route("/api/city", methods=["GET"])
 def get_city():
 
@@ -230,9 +231,13 @@ def get_city():
             "details": str(e)
         }), 502
 
+    # Initialize result variables before API requests
     attractions = []
     wikipedia_status = "success"
+    country_data = None
+    country_status = "success"
 
+    # Wikipedia API
     try:
         wiki_response = requests.get(
             WIKIPEDIA_URL,
@@ -276,9 +281,7 @@ def get_city():
     ) as e:
         wikipedia_status = str(e)
 
-        country_data = None
-    country_status = "success"
-
+    # REST Countries API
     if country_code:
         try:
             if not REST_COUNTRIES_API_KEY:
@@ -294,7 +297,6 @@ def get_city():
                 country_response.raise_for_status()
                 country_results = country_response.json()
 
-                # REST Countries v5 のデータを取得
                 country_objects = (
                     country_results.get("data", {}).get("objects", [])
                 )
@@ -339,7 +341,7 @@ def get_city():
 
         except (ValueError, TypeError, KeyError, IndexError) as e:
             country_status = str(e)
-            
+
     return jsonify({
         "city": {
             "name": place.get("name", city_name),
